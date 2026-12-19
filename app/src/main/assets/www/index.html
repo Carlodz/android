@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>SPEEDING</title>
+<style>
+@font-face{font-family:"Inter";src:url("fonts/Inter-Regular.otf");font-weight:400}
+@font-face{font-family:"Inter";src:url("fonts/Inter-Medium.otf");font-weight:500}
+@font-face{font-family:"Inter";src:url("fonts/Inter-SemiBold.otf");font-weight:600}
+@font-face{font-family:"Inter";src:url("fonts/Inter-Bold.otf");font-weight:700}
+@font-face{font-family:"Righteous";src:url("fonts/Righteous-Regular.ttf");font-weight:400}
+@font-face{font-family:"Fustat";src:url("fonts/Fustat-Variable.ttf");font-weight:200 800}
+:root{--bg:#07060f;--panel:#0d0c18;--card:#17152a;--card2:#201e38;--line:#2a2748;--track:#34315a;--tx:#fff;--mut:#9a98b8;--ok:#46c93a;--bad:#e5484d;
+--ac:#a099ff;--ac2:#c4bfff;--on:#17143a;--rgb:160,153,255;--ui:"Inter","Fustat",system-ui,sans-serif;--head:"Righteous","Inter",sans-serif}
+html[lang=ar]{--ui:"Fustat","Inter",system-ui,sans-serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{font-family:var(--ui);background:var(--bg) radial-gradient(520px 260px at 90% -40px,rgba(var(--rgb),.22),transparent 70%) no-repeat;color:var(--tx);overflow:hidden;user-select:none;-webkit-user-select:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+input{font:inherit;color:inherit}
+[hidden]{display:none!important}
+.app{height:100%;display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:12px;padding:14px 18px 8px}
+header img{width:40px;height:40px;filter:drop-shadow(0 0 8px rgba(var(--rgb),.5))}
+.wm{font-family:var(--head);font-size:21px;letter-spacing:.08em;line-height:1}.wm i{font-style:normal;color:var(--ac)}
+.wm small{display:block;font-family:var(--ui);font-size:10.5px;letter-spacing:.06em;color:var(--mut);margin-top:4px}
+header .sp{flex:1}
+.pill{display:flex;align-items:center;gap:7px;font-size:11.5px;color:var(--mut);background:var(--card);border-radius:999px;padding:7px 12px}
+.dt{width:8px;height:8px;border-radius:50%;background:#6a6a80;flex:none}.dt.on{background:var(--ok);box-shadow:0 0 8px var(--ok)}.dt.mid{background:var(--ac)}.dt.bad{background:var(--bad)}
+main{flex:1;min-height:0;overflow-y:auto;padding:6px 16px 20px;-webkit-user-select:none}
+.pg{display:none;flex-direction:column;gap:14px;animation:in .22s ease}.pg.on{display:flex}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+nav{display:flex;background:var(--panel);border-top:1px solid var(--line);padding:6px 10px 8px}
+nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 0;border-radius:14px;color:var(--mut);font-size:11px}
+nav button svg{width:24px;height:24px;fill:currentColor}
+nav button.on{color:var(--ac2);background:rgba(var(--rgb),.14)}
+.card{background:var(--card);border-radius:22px;padding:16px;display:flex;flex-direction:column;gap:12px;border:1px solid rgba(var(--rgb),.1)}
+.card h3{margin:0;font-size:17px;font-weight:600}
+.card p{margin:0;font-size:13px;color:var(--mut);line-height:1.5}
+.lk{display:flex;align-items:center;gap:8px;background:var(--card2);border-radius:16px;padding:4px 6px 4px 14px;border:1px solid transparent}
+.lk:focus-within{border-color:rgba(var(--rgb),.7);box-shadow:0 0 0 3px rgba(var(--rgb),.16)}
+.lk input{flex:1;min-width:0;background:none;border:0;outline:0;font-size:15px;padding:13px 0;user-select:text;-webkit-user-select:text}
+.lk input::placeholder{color:#6d6b8c}
+.ic{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:rgba(var(--rgb),.14);color:var(--ac);flex:none}
+.ic svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.seg{display:flex;gap:6px;background:var(--card2);padding:4px;border-radius:14px}
+.seg button{flex:1;padding:9px;border-radius:10px;font-size:13px;color:var(--mut)}.seg button.on{background:rgba(var(--rgb),.26);color:#fff}
+.lbl{font-size:12px;color:var(--mut);margin:2px 0 -4px}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;padding:8px 14px;border-radius:999px;background:var(--card2);font-size:12.5px;color:var(--mut)}.chips button.on{background:rgba(var(--rgb),.28);color:#fff}
+.chips.off{opacity:.3;pointer-events:none}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.big{min-height:54px;padding:0 8px;line-height:1.2;border-radius:16px;font-weight:600;font-size:13.5px;display:flex;align-items:center;justify-content:center;gap:9px;transition:transform .12s}
+.big:active{transform:scale(.96)}
+.big svg{flex:none;width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.big.a{background:linear-gradient(135deg,var(--ac),var(--ac2));color:var(--on);box-shadow:0 6px 18px rgba(var(--rgb),.35)}
+.big.b{background:var(--card2);color:var(--ac2);box-shadow:0 0 0 1px rgba(var(--rgb),.4) inset}
+.big.c{background:var(--card2);color:var(--tx)}
+.big.d{background:rgba(229,72,77,.16);color:#ff8a8e}
+h2{margin:6px 2px 0;font-size:18px;font-weight:600}
+h2::after{content:"";display:inline-block;width:7px;height:7px;margin-inline-start:10px;background:var(--ac);transform:rotate(45deg);vertical-align:middle}
+#list{display:flex;flex-direction:column;gap:10px}
+.empty{text-align:center;color:var(--mut);font-size:13px;background:var(--card);border-radius:18px;padding:30px 10px;margin:0}
+.item{position:relative;background:var(--card);border-radius:18px;overflow:hidden;box-shadow:0 6px 16px rgba(0,0,0,.3)}
+.pf{position:absolute;inset-block:0;inset-inline-start:0;width:0;background:rgba(var(--rgb),.13);border-bottom:2px solid rgb(var(--rgb));transition:width .5s ease}
+.item.paused .pf{background:rgba(255,255,255,.05);border-color:#5a5a70}.item.fail .pf{background:rgba(229,72,77,.12);border-color:var(--bad)}.item.done .pf{opacity:0}
+.main{position:relative;display:flex;align-items:center;gap:10px;padding:13px 12px 13px 16px;min-height:72px}
+html[dir=rtl] .main{padding:13px 16px 13px 12px}
+.mid{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.nm{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:500}.nm span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.src{flex:none;font-size:9.5px;font-weight:700;letter-spacing:.06em;padding:3px 7px;border-radius:6px;background:rgba(var(--rgb),.2);color:var(--ac2)}
+.src.pc{background:rgba(70,201,58,.16);color:#8be07f}
+.meta{font-size:11.5px;color:var(--mut);font-variant-numeric:tabular-nums;line-height:1.4}.item.fail .meta{color:#ff8a8e}.item.done .meta{color:#8be07f}
+.act{display:flex;gap:6px;flex:none}
+.rb{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.07);color:var(--ac2);display:flex;align-items:center;justify-content:center}
+.rb:active{background:rgba(var(--rgb),.3)}.rb svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rb.x{color:var(--mut)}
+.banner{background:rgba(var(--rgb),.14);border:1px solid rgba(var(--rgb),.3);color:var(--ac2);border-radius:14px;padding:11px 14px;font-size:12.5px;line-height:1.4}
+.banner.bad{background:rgba(229,72,77,.14);border-color:rgba(229,72,77,.4);color:#ff9a9d}
+.qrhero{width:92px;height:92px;border-radius:24px;background:rgba(var(--rgb),.14);color:var(--ac);display:flex;align-items:center;justify-content:center;margin:4px auto 2px}
+.qrhero svg{width:52px;height:52px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.how{margin:0;padding-inline-start:20px;display:flex;flex-direction:column;gap:9px;font-size:13px;line-height:1.45;color:#dcdaf0}.how li::marker{color:var(--ac);font-weight:700}
+.row{display:flex;align-items:center;gap:10px;font-size:13.5px}.row b{margin-inline-start:auto;font-weight:600}
+.row.v{flex-direction:column;align-items:stretch;gap:6px}.row.v>div{display:flex;justify-content:space-between}
+.row.v b{color:var(--ac2);font-weight:600}
+input[type=range]{width:100%;accent-color:var(--ac);margin:2px 0}
+.small{font-size:11.5px;color:var(--mut)}
+.gnum{display:flex;align-items:baseline;gap:8px;margin-top:6px}.gnum b{font-size:64px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums;text-shadow:0 0 30px rgba(var(--rgb),.5)}.gnum small{font-size:18px;color:var(--ac)}
+.gph{font-size:13.5px;color:var(--ac2);min-height:20px}
+.sv{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums}
+.spk{width:100%;height:60px;display:block}.spk .ln{fill:none;stroke:var(--ac);stroke-width:2;vector-effect:non-scaling-stroke;stroke-linejoin:round}.spk .ar{fill:rgba(var(--rgb),.18);stroke:none}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}.tri b{font-size:22px;font-weight:700;display:block;margin-top:4px}
+#toast{position:fixed;left:16px;right:16px;bottom:84px;background:#2b2850;color:#fff;border-radius:14px;padding:13px 16px;font-size:13.5px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.6);opacity:0;transform:translateY(12px);transition:.25s;pointer-events:none;z-index:50}
+#toast.on{opacity:1;transform:none}
+</style></head><body>
+<div class="app">
+<header><img src="logo.png" alt=""><div class="wm">SPEED<i>ING</i><small>By Carlodz</small></div><span class="sp"></span><div class="pill"><i class="dt" id="engdot"></i><span id="engtxt"></span></div></header>
+<main>
+<!-- ============ downloads ============ -->
+<section class="pg on" id="p0">
+ <div class="banner" id="eng" hidden></div>
+ <div class="card">
+  <div class="lk"><span class="ic"><svg viewBox="0 0 24 24"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg></span>
+   <input id="u" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" data-ph="placeholder">
+   <button class="ic" id="paste" aria-label="Paste"><svg viewBox="0 0 24 24"><rect x="6" y="5" width="12" height="16" rx="2.5"/><path d="M9.5 5V4.2a1.2 1.2 0 0 1 1.2-1.2h2.6a1.2 1.2 0 0 1 1.2 1.2V5M9.5 12h5M9.5 15.5h5"/></svg></button></div>
+  <div class="seg" id="typ"><button class="on" data-v="video" data-i="video"></button><button data-v="audio" data-i="audio"></button></div>
+  <div id="qbox"><div class="lbl" data-i="quality"></div><div class="chips" id="qc"></div></div>
+  <div class="lbl" data-i="format"></div><div class="chips" id="fc"></div>
+  <div class="two">
+   <button class="big a" id="bd"><svg viewBox="0 0 24 24"><rect x="6" y="2.8" width="12" height="18.4" rx="3"/><path d="M12 8v6M9.3 11.6 12 14.3l2.7-2.7"/></svg><span data-i="dlhere"></span></button>
+   <button class="big b" id="bs"><svg viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="12.5" rx="2.5"/><path d="M8 20.5h8M12 16.5v4"/><path d="M12 7.5v5M9.8 9.7 12 7.5l2.2 2.2"/></svg><span data-i="sendpc"></span></button>
+  </div>
+ </div>
+ <h2 data-i="downloads"></h2>
+ <div id="list"></div>
+</section>
+<!-- ============ PC link ============ -->
+<section class="pg" id="p1">
+ <div class="card" id="pcoff">
+  <div class="qrhero"><svg viewBox="0 0 24 24"><path d="M3.5 3.5h6v6h-6zM14.5 3.5h6v6h-6zM3.5 14.5h6v6h-6z"/><path d="M14.5 14.5h2.5v2.5h-2.5zM19 14.5h1.5M14.5 19.5h1.5M18 18h2.5v2.5M17 14.5v0"/></svg></div>
+  <h3 style="text-align:center" data-i="pctitle"></h3>
+  <ol class="how"><li data-i="pc1"></li><li data-i="pc2"></li><li data-i="pc3"></li></ol>
+  <button class="big a" id="scan"><svg viewBox="0 0 24 24"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M4 12h16"/></svg><span data-i="scan"></span></button>
+ </div>
+ <div class="card" id="pcon" hidden>
+  <h3 data-i="linked"></h3>
+  <div class="row"><i class="dt" id="pcdot"></i><span id="pcname"></span><b id="pcst"></b></div>
+  <div class="banner bad" id="pcerr" hidden></div>
+  <p data-i="pchelp"></p>
+  <div class="two"><button class="big c" id="rescan"><span data-i="scanagain"></span></button><button class="big d" id="unlink"><span data-i="unlink"></span></button></div>
+ </div>
+</section>
+<!-- ============ settings ============ -->
+<section class="pg" id="p2">
+ <div class="card"><h3 data-i="language"></h3><div class="seg" id="lng"><button data-v="en">English</button><button data-v="ar">العربية</button><button data-v="fr">Français</button></div></div>
+ <div class="card"><h3 data-i="speedset"></h3>
+  <div class="row v"><div><span data-i="conn"></span><b id="thv"></b></div><input type="range" id="th" min="1" max="16"></div>
+  <div class="row v"><div><span data-i="limit"></span><b id="lmv"></b></div><input type="range" id="lm" min="0" max="50"></div>
+  <div class="row v"><div><span data-i="jobs"></span><b id="jbv"></b></div><input type="range" id="jb" min="1" max="4"></div>
+  <p class="small" data-i="savedin"></p></div>
+ <div class="card"><h3 data-i="engine"></h3><div class="row"><span id="engv"></span></div><button class="big c" id="engu"><span data-i="engupd"></span></button></div>
+ <p class="small" style="text-align:center">SPEEDING for Android 1.0 · Carlodz</p>
+</section>
+<section class="pg" id="p3">
+ <div class="card" style="align-items:center;text-align:center">
+  <div class="gnum"><b id="gv">0.0</b><small>Mbps</small></div>
+  <div class="gph" id="gph"></div>
+  <button class="big a" id="stb" style="width:100%"><span id="stbt"></span></button>
+ </div>
+ <div class="two">
+  <div class="card"><div class="lbl" data-i="down"></div><b class="sv" id="dv">--</b><svg class="spk" id="dls" viewBox="0 0 300 70" preserveAspectRatio="none"><path class="ar"/><path class="ln"/></svg></div>
+  <div class="card"><div class="lbl" data-i="up"></div><b class="sv" id="uv">--</b><svg class="spk" id="uls" viewBox="0 0 300 70" preserveAspectRatio="none"><path class="ar"/><path class="ln"/></svg></div>
+ </div>
+ <div class="card"><div class="tri"><div><div class="lbl" data-i="latency"></div><b id="lat">--</b></div><div><div class="lbl" data-i="jitter"></div><b id="jit">--</b></div><div><div class="lbl" data-i="loss"></div><b id="los">--</b></div></div><p class="small" data-i="stserver"></p></div>
+</section>
+</main>
+<nav>
+ <button class="on" data-p="0"><svg viewBox="0 0 24 24"><path d="M12 3.5v10.2M7.6 9.6 12 14l4.4-4.4M4.5 17.5v1a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-1" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i="tabdl"></span></button>
+ <button data-p="3"><svg viewBox="0 0 24 24"><path d="M4.2 17a8.5 8.5 0 1 1 15.6 0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M12 14.5l4-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="14.8" r="1.6"/></svg><span data-i="tabspeed"></span></button>
+ <button data-p="1"><svg viewBox="0 0 24 24"><rect x="2.8" y="4" width="18.4" height="12.5" rx="2.6" fill="none" stroke="currentColor" stroke-width="2.1"/><path d="M8 20.5h8M12 16.5v4" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg><span data-i="tabpc"></span></button>
+ <button data-p="2"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="16" cy="7" r="2.3" fill="none" stroke="currentColor" stroke-width="2.1"/><circle cx="8" cy="17" r="2.3" fill="none" stroke="currentColor" stroke-width="2.1"/></svg><span data-i="tabset"></span></button>
+</nav>
+</div>
+<div id="toast"></div>
+<script>
+const $=id=>document.getElementById(id);
+const L={
+en:{tabspeed:'Speed',st_start:'Start test',st_cancel:'Cancel test',st_ready:'Ready to test',st_ping:'Checking latency..',st_down:'Checking download speed..',st_up:'Checking upload speed..',st_done:'Test complete',st_err:'Test failed. Check your connection.',st_stopped:'Test cancelled',down:'Download',up:'Upload',latency:'Latency ms',jitter:'Jitter ms',loss:'Packet loss %',stserver:'Server: Cloudflare, closest location',placeholder:'Paste a video or file link',video:'Video',audio:'Audio',quality:'Quality',format:'Format',best:'Best',dlhere:'Download on phone',sendpc:'Send to PC',downloads:'Downloads',empty:'Nothing yet. Paste a link above.',
+ tabdl:'Downloads',tabpc:'PC',tabset:'Settings',eng_prep:'Preparing the video engine (first start only, a few seconds)...',eng_fail:'The video engine could not start: ',eng_ok:'Ready',eng_wait:'Starting...',
+ waiting:'Waiting...',processing:'Processing...',saving:'Saving to Downloads...',extracting:'Extracting',paused:'Paused',failed:'Failed',done:'Done',sentwait:'Sent to the PC · waiting for it',pcoff:'PC is offline · starts when it is on',
+ pctitle:'Link to your PC',pc1:'On the PC open SPEEDING and go to the Phone page.',pc2:'Press "Scan QR code" below and point the camera at the code.',pc3:'Then paste a link here and press "Send to PC". The PC downloads it and you follow the progress here.',scan:'Scan QR code',
+ linked:'Linked to a PC',pcon:'PC online',pcoffl:'PC offline',pchelp:'Links you send are downloaded by the PC. If the PC is off, they start as soon as it is on.',scanagain:'Scan again',unlink:'Unlink',
+ language:'Language',speedset:'Downloads',conn:'Connections per download',limit:'Speed limit',unlimited:'Unlimited',jobs:'Downloads at the same time',savedin:'Finished files are saved in Downloads/Speeding.',engine:'Video engine',engupd:'Update the video engine',
+ t_sent:'Sent to the PC',t_linked:'Linked to the PC',t_badqr:'This is not a SPEEDING code',t_network:'No connection to the SPEEDING website',t_server:'The SPEEDING website did not answer. Try again in a minute.',t_notlinked:'Link a PC first (PC tab)',t_unlinked:'The PC code changed. Scan the new code.',t_badlink:'This is not a valid link',t_dup:'Already downloading, or not a valid link',t_magnet:'Magnet links can only be sent to the PC',t_updated:'Video engine updated',t_uptodate:'Video engine is up to date',t_updatefail:'Could not update the video engine',t_noopen:'No app can open this file. Look in Downloads/Speeding.',t_nolink:'Paste a link first',t_pcfirst:'Link a PC first: open the PC tab',
+ err_unlinked:'The PC code changed. Scan the new code from the PC.',err_network:'No connection to the SPEEDING website',err_server:'The SPEEDING website did not answer'},
+ar:{tabspeed:'السرعة',st_start:'ابدأ الاختبار',st_cancel:'إلغاء الاختبار',st_ready:'جاهز للاختبار',st_ping:'جارٍ فحص زمن الاستجابة..',st_down:'جارٍ فحص سرعة التحميل..',st_up:'جارٍ فحص سرعة الرفع..',st_done:'اكتمل الاختبار',st_err:'فشل الاختبار. تحقق من الاتصال.',st_stopped:'أُلغي الاختبار',down:'التحميل',up:'الرفع',latency:'الاستجابة ms',jitter:'التذبذب ms',loss:'فقد الحزم %',stserver:'الخادم: Cloudflare، أقرب موقع',placeholder:'ألصق رابط فيديو أو ملف',video:'فيديو',audio:'صوت',quality:'الجودة',format:'الصيغة',best:'الأفضل',dlhere:'تحميل على الهاتف',sendpc:'إرسال إلى الحاسوب',downloads:'التحميلات',empty:'لا شيء بعد. ألصق رابطاً بالأعلى.',
+ tabdl:'التحميلات',tabpc:'الحاسوب',tabset:'الإعدادات',eng_prep:'جارٍ تجهيز محرك الفيديو (أول تشغيل فقط، بضع ثوانٍ)...',eng_fail:'تعذّر تشغيل محرك الفيديو: ',eng_ok:'جاهز',eng_wait:'جارٍ التشغيل...',
+ waiting:'في الانتظار...',processing:'جارٍ المعالجة...',saving:'جارٍ الحفظ في التنزيلات...',extracting:'جارٍ الاستخراج',paused:'متوقف',failed:'فشل',done:'تم',sentwait:'أُرسل إلى الحاسوب · في انتظاره',pcoff:'الحاسوب غير متصل · سيبدأ عند تشغيله',
+ pctitle:'اربط حاسوبك',pc1:'على الحاسوب افتح SPEEDING وادخل إلى صفحة «الهاتف».',pc2:'اضغط «مسح رمز QR» بالأسفل ووجّه الكاميرا نحو الرمز.',pc3:'بعدها ألصق رابطاً هنا واضغط «إرسال إلى الحاسوب». الحاسوب يحمّله وتتابع النسبة هنا.',scan:'مسح رمز QR',
+ linked:'مربوط بحاسوب',pcon:'الحاسوب متصل',pcoffl:'الحاسوب غير متصل',pchelp:'الروابط التي ترسلها يحمّلها الحاسوب. إذا كان مطفأً تبدأ بمجرد تشغيله.',scanagain:'مسح من جديد',unlink:'فصل',
+ language:'اللغة',speedset:'التحميل',conn:'الاتصالات لكل تحميل',limit:'حد السرعة',unlimited:'بلا حد',jobs:'تحميلات في نفس الوقت',savedin:'تُحفظ الملفات المكتملة في Downloads/Speeding.',engine:'محرك الفيديو',engupd:'تحديث محرك الفيديو',
+ t_sent:'أُرسل إلى الحاسوب',t_linked:'تم الربط بالحاسوب',t_badqr:'هذا ليس رمز SPEEDING',t_network:'لا يوجد اتصال بموقع SPEEDING',t_server:'موقع SPEEDING لم يستجب. حاول بعد دقيقة.',t_notlinked:'اربط حاسوباً أولاً (تبويب الحاسوب)',t_unlinked:'تغيّر رمز الحاسوب. امسح الرمز الجديد.',t_badlink:'هذا ليس رابطاً صالحاً',t_dup:'قيد التحميل بالفعل، أو الرابط غير صالح',t_magnet:'روابط الماغنت تُرسل إلى الحاسوب فقط',t_updated:'تم تحديث محرك الفيديو',t_uptodate:'محرك الفيديو محدّث',t_updatefail:'تعذّر تحديث محرك الفيديو',t_noopen:'لا يوجد تطبيق يفتح هذا الملف. انظر في Downloads/Speeding.',t_nolink:'ألصق رابطاً أولاً',t_pcfirst:'اربط حاسوباً أولاً: افتح تبويب الحاسوب',
+ err_unlinked:'تغيّر رمز الحاسوب. امسح الرمز الجديد من الحاسوب.',err_network:'لا يوجد اتصال بموقع SPEEDING',err_server:'موقع SPEEDING لم يستجب'},
+fr:{tabspeed:'Vitesse',st_start:'Lancer le test',st_cancel:'Annuler le test',st_ready:'Prêt à tester',st_ping:'Mesure de la latence..',st_down:'Mesure du débit descendant..',st_up:'Mesure du débit montant..',st_done:'Test terminé',st_err:'Échec du test. Vérifiez la connexion.',st_stopped:'Test annulé',down:'Descendant',up:'Montant',latency:'Latence ms',jitter:'Gigue ms',loss:'Perte de paquets %',stserver:'Serveur : Cloudflare, lieu le plus proche',placeholder:'Collez un lien de vidéo ou de fichier',video:'Vidéo',audio:'Audio',quality:'Qualité',format:'Format',best:'Meilleure',dlhere:'Télécharger sur le téléphone',sendpc:'Envoyer au PC',downloads:'Téléchargements',empty:'Rien pour l’instant. Collez un lien ci-dessus.',
+ tabdl:'Téléch.',tabpc:'PC',tabset:'Réglages',eng_prep:'Préparation du moteur vidéo (premier lancement, quelques secondes)...',eng_fail:'Le moteur vidéo n’a pas pu démarrer : ',eng_ok:'Prêt',eng_wait:'Démarrage...',
+ waiting:'En attente...',processing:'Traitement...',saving:'Enregistrement dans Téléchargements...',extracting:'Extraction',paused:'En pause',failed:'Échec',done:'Terminé',sentwait:'Envoyé au PC · en attente',pcoff:'PC hors ligne · démarre dès qu’il est allumé',
+ pctitle:'Lier votre PC',pc1:'Sur le PC, ouvrez SPEEDING et allez sur la page Téléphone.',pc2:'Appuyez sur « Scanner le QR code » ci-dessous et visez le code avec la caméra.',pc3:'Collez ensuite un lien ici et appuyez sur « Envoyer au PC ». Le PC le télécharge et vous suivez la progression ici.',scan:'Scanner le QR code',
+ linked:'Lié à un PC',pcon:'PC en ligne',pcoffl:'PC hors ligne',pchelp:'Les liens envoyés sont téléchargés par le PC. S’il est éteint, ils démarrent dès qu’il est allumé.',scanagain:'Scanner à nouveau',unlink:'Dissocier',
+ language:'Langue',speedset:'Téléchargements',conn:'Connexions par téléchargement',limit:'Limite de vitesse',unlimited:'Illimitée',jobs:'Téléchargements simultanés',savedin:'Les fichiers terminés sont enregistrés dans Download/Speeding.',engine:'Moteur vidéo',engupd:'Mettre à jour le moteur vidéo',
+ t_sent:'Envoyé au PC',t_linked:'Lié au PC',t_badqr:'Ce n’est pas un code SPEEDING',t_network:'Pas de connexion au site SPEEDING',t_server:'Le site SPEEDING ne répond pas. Réessayez dans une minute.',t_notlinked:'Liez d’abord un PC (onglet PC)',t_unlinked:'Le code du PC a changé. Scannez le nouveau code.',t_badlink:'Ce n’est pas un lien valide',t_dup:'Déjà en cours, ou lien invalide',t_magnet:'Les liens magnet ne peuvent être envoyés qu’au PC',t_updated:'Moteur vidéo mis à jour',t_uptodate:'Le moteur vidéo est à jour',t_updatefail:'Mise à jour du moteur vidéo impossible',t_noopen:'Aucune application ne peut ouvrir ce fichier. Regardez dans Download/Speeding.',t_nolink:'Collez d’abord un lien',t_pcfirst:'Liez d’abord un PC : ouvrez l’onglet PC',
+ err_unlinked:'Le code du PC a changé. Scannez le nouveau code sur le PC.',err_network:'Pas de connexion au site SPEEDING',err_server:'Le site SPEEDING ne répond pas'}};
+let lang='en',S=null,TYPE='video',Q='auto',VF='mp4',AF='mp3',prevLang='';
+const t=k=>(L[lang]&&L[lang][k])||L.en[k]||k;
+function applyLang(){
+ document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+ document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));
+ document.querySelectorAll('[data-ph]').forEach(e=>e.placeholder=t(e.dataset.ph));
+ $('lng').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v===lang));
+ chips();prevLang=lang;
+}
+// ---- options (same words as SPEEDING for Windows: auto | audio | q720 ... + .mp4 / .mkv / .mp3 ...) ----
+const QS=[['auto','best'],['2160','4K'],['1440','1440p'],['1080','1080p'],['720','720p'],['480','480p'],['360','360p'],['240','240p'],['144','144p']];
+const VFS=['mp4','mkv','webm','mov','avi'],AFS=['mp3','m4a','opus','wav','flac','aac'];
+function chipRow(box,items,cur,set){box.textContent='';items.forEach(([v,l])=>{const b=document.createElement('button');b.textContent=l;b.className=v===cur?'on':'';b.onclick=()=>{set(v);chips()};box.append(b)})}
+function chips(){
+ const a=TYPE==='audio';$('qbox').hidden=a;
+ chipRow($('qc'),QS.map(([v,l])=>[v,l==='best'?t('best'):l]),Q,v=>Q=v);
+ chipRow($('fc'),(a?AFS:VFS).map(x=>[x,x.toUpperCase()]),a?AF:VF,v=>{if(a)AF=v;else VF=v});
+ $('typ').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v===TYPE));
+}
+$('typ').onclick=e=>{const b=e.target.closest('button');if(!b)return;TYPE=b.dataset.v;chips()};
+const mode=()=>TYPE==='audio'?'audio.'+AF:(Q==='auto'?'auto':'q'+Q)+(VF==='mp4'?'':'.'+VF);
+const link=()=>{const m=$('u').value.trim().match(/https?:\/\/\S+|magnet:\?\S+/i);return m?m[0]:''};
+$('paste').onclick=()=>{try{const x=(Native.paste()||'').trim();if(x)$('u').value=x}catch(e){}};
+$('bd').onclick=()=>{const u=link();if(!u)return toast('nolink');if(/^magnet:/i.test(u))return toast('magnet');if(Native.add(u,mode()))$('u').value='';else toast('dup')};
+$('bs').onclick=()=>{const u=link();if(!u)return toast('nolink');if(!S||!S.pc.linked){toast('pcfirst');go(1);return}Native.sendPc(u,mode());$('u').value=''};
+// ---- toast ----
+let tt=null;function toast(k){const e=$('toast');e.textContent=t('t_'+k)==='t_'+k?k:t('t_'+k);e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),3200)}
+// ---- pages ----
+function go(n){document.querySelectorAll('.pg').forEach(p=>p.classList.toggle('on',p.id==='p'+n));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',+b.dataset.p===n));document.querySelector('main').scrollTop=0}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>go(+b.dataset.p));
+$('scan').onclick=()=>Native.scan();$('rescan').onclick=()=>Native.scan();$('unlink').onclick=()=>Native.unlink();
+// ---- formatting ----
+const mb=n=>(n/1048576).toFixed(1);
+function fmt(n){n=+n||0;if(n>=1073741824)return(n/1073741824).toFixed(2)+' GB';if(n>=1048576)return(n/1048576).toFixed(1)+' MB';if(n>=1024)return Math.round(n/1024)+' KB';return n+' B'}
+function eta(s){s=Math.round(s);if(s>=3600)return Math.floor(s/3600)+'h '+String(Math.floor(s%3600/60)).padStart(2,'0')+'m';if(s>=60)return Math.floor(s/60)+'m '+String(s%60).padStart(2,'0')+'s';return s+'s'}
+// ---- download rows ----
+const SV={pa:'<svg viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg>',pl:'<svg viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5z"/></svg>',rt:'<svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 4v5h-5"/></svg>',op:'<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',x:'<svg viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>'};
+const rows={},ignore={};
+function items(){
+ const a=[];
+ S.jobs.forEach(j=>a.push(Object.assign({key:'l'+j.id,src:'phone',id:j.id},j)));
+ S.remote.forEach(r=>{if(!ignore['r'+r.rid])a.push(Object.assign({key:'r'+r.rid,src:'pc',id:r.rid,wait:false},r))});
+ a.sort((x,y)=>y.t-x.t);return a;
+}
+function mk(it){
+ const el=document.createElement('div');el.className='item';
+ el.innerHTML='<div class="pf"></div><div class="main"><div class="mid"><div class="nm"><b class="src"></b><span></span></div><div class="meta"></div></div><div class="act"><button class="rb b1"></button><button class="rb x b2"></button></div></div>';
+ const r={el,pf:el.querySelector('.pf'),src:el.querySelector('.src'),nm:el.querySelector('.nm span'),meta:el.querySelector('.meta'),b1:el.querySelector('.b1'),b2:el.querySelector('.b2'),it};
+ r.b2.innerHTML=SV.x;
+ r.b1.onclick=()=>{const i=r.it;if(i.src==='phone')Native.act(i.id,i.state==='run'?'pause':i.state==='done'?'open':'resume');else if(i.state==='run'||i.state==='paused'||i.state==='fail')Native.remoteAct(i.id,i.state==='run'?'pause':'resume')};
+ r.b2.onclick=()=>{const i=r.it;if(i.src==='phone')Native.act(i.id,'remove');else{Native.remoteAct(i.id,'remove');ignore[i.key]=1;setTimeout(()=>delete ignore[i.key],15000)}};
+ return r;
+}
+function parts(i){
+ const p=[];
+ if(i.src==='pc'&&i.state==='sent'){p.push(t(S.pc.online?'sentwait':'pcoff'));return p}
+ if(i.wait){p.push(t('waiting'));return p}
+ if(i.state==='run'){
+  if(i.xs==='run')p.push(t('extracting')+' '+Math.round(i.xp)+'%');
+  else if(i.msg==='processing'||i.msg==='saving')p.push(t(i.msg));
+  else{p.push(Math.floor(i.pct)+'%');if(i.speed>0)p.push(mb(i.speed)+' MB/s');
+   if(i.size>0)p.push(fmt(i.got)+' / '+fmt(i.size));else if(i.got>0)p.push(fmt(i.got));
+   const left=i.eta>0?i.eta:(i.speed>0&&i.size>0?(i.size-i.got)/i.speed:0);if(left>0)p.push('ETA '+eta(left))}
+ }else if(i.state==='paused')p.push(t('paused'));
+ else if(i.state==='fail'){p.push(t('failed'));if(i.msg)p.push(i.msg)}
+ else if(i.state==='done'){p.push(t('done'));if(i.src==='pc'&&i.xs==='ok')p.push('✓')}
+ return p;
+}
+function upd(r,i){
+ r.it=i;const e=r.el;
+ e.classList.toggle('run',i.state==='run'||i.state==='sent');e.classList.toggle('done',i.state==='done');e.classList.toggle('fail',i.state==='fail');e.classList.toggle('paused',i.state==='paused');
+ r.src.textContent=i.src==='pc'?'PC':'PHONE';r.src.className='src '+(i.src==='pc'?'pc':'');
+ r.nm.textContent=i.name;
+ const pct=i.state==='done'?100:i.state==='sent'?0:(i.xs==='run'?i.xp:i.pct)||0;r.pf.style.width=Math.min(100,pct)+'%';
+ r.meta.textContent=parts(i).join(' · ');
+ const hide=i.src==='pc'&&(i.state==='sent'||i.state==='done');r.b1.hidden=hide;
+ if(!hide)r.b1.innerHTML=i.state==='run'?SV.pa:i.state==='done'?SV.op:i.state==='fail'?SV.rt:SV.pl;
+ if(i.state==='done'&&i.src==='phone'&&!i.saved)r.b1.hidden=true;
+}
+function render(){
+ const list=items(),box=$('list');
+ if(!list.length){if(!box.querySelector('.empty')){box.innerHTML='<p class="empty"></p>';for(const k in rows)delete rows[k]}box.querySelector('.empty').textContent=t('empty');return}
+ const em=box.querySelector('.empty');if(em)em.remove();
+ const keep={};
+ list.forEach(i=>{keep[i.key]=1;let r=rows[i.key];if(!r){r=rows[i.key]=mk(i)}upd(r,i)});
+ for(const k in rows)if(!keep[k]){rows[k].el.remove();delete rows[k]}
+ list.forEach((i,n)=>{const e=rows[i.key].el;if(box.children[n]!==e)box.insertBefore(e,box.children[n]||null)});
+}
+// ---- PC page ----
+function renderPc(){
+ const p=S.pc;$('pcoff').hidden=p.linked;$('pcon').hidden=!p.linked;if(!p.linked)return;
+ $('pcname').textContent=p.name||'PC';$('pcdot').className='dt '+(p.err&&p.err!==''?'bad':p.online?'on':'');
+ $('pcst').textContent=t(p.online?'pcon':'pcoffl');
+ const er=$('pcerr');er.hidden=!p.err;if(p.err)er.textContent=t('err_'+p.err);
+}
+// ---- settings page ----
+let editing=0,saveT=null;
+function renderSet(){
+ const s=S.settings;if(Date.now()-editing>1500){$('th').value=s.threads;$('lm').value=s.limit;$('jb').value=s.jobs}
+ $('thv').textContent=$('th').value;$('lmv').textContent=+$('lm').value?$('lm').value+' MB/s':t('unlimited');$('jbv').textContent=$('jb').value;
+ $('engv').textContent='yt-dlp '+(S.engine.version||'—');$('engu').disabled=!S.engine.ready||S.engine.updating;
+}
+['th','lm','jb'].forEach(id=>{$(id).oninput=()=>{editing=Date.now();renderSet();clearTimeout(saveT);saveT=setTimeout(()=>Native.setSettings(JSON.stringify({threads:+$('th').value,limit:+$('lm').value,jobs:+$('jb').value})),300)}});
+$('lng').onclick=e=>{const b=e.target.closest('button');if(!b)return;lang=b.dataset.v;Native.setSettings(JSON.stringify({lang}));applyLang();if(S)tick(true)};
+$('engu').onclick=()=>Native.updateEngine();
+// ---- engine banner ----
+function renderEng(){
+ const e=S.engine,b=$('eng');
+ b.hidden=e.ready;b.className='banner'+(e.failed?' bad':'');b.textContent=e.failed?t('eng_fail')+e.msg:t('eng_prep');
+ $('engdot').className='dt '+(e.failed?'bad':e.ready?'on':'mid');$('engtxt').textContent=e.failed?'!':e.ready?t('eng_ok'):t('eng_wait');
+}
+// ---- speed test ----
+function spark(id,arr){const sv=$(id),ar=sv.querySelector('.ar'),ln=sv.querySelector('.ln');if(arr.length<2){ar.setAttribute('d','');ln.setAttribute('d','');return}
+ const mx=Math.max(1,...arr)*1.1,pts=arr.map((v,i)=>[i/(arr.length-1)*300,66-v/mx*60]);const d='M'+pts.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' L');ln.setAttribute('d',d);ar.setAttribute('d',d+' L300 70 L0 70Z')}
+function renderSpeed(){
+ const x=S.speed,run=x.phase==='ping'||x.phase==='down'||x.phase==='up',f=v=>v>=100?Math.round(v):v.toFixed(1);
+ $('gv').textContent=run?f(x.cur):x.phase==='done'?f(x.down):'0.0';
+ $('gph').textContent=t({idle:'st_ready',ping:'st_ping',down:'st_down',up:'st_up',done:'st_done',error:'st_err',stopped:'st_stopped'}[x.phase]);
+ $('stbt').textContent=t(run?'st_cancel':'st_start');
+ $('dv').textContent=x.down>0?f(x.down):'--';$('uv').textContent=x.up>0?f(x.up):'--';
+ const pg=x.phase!=='idle'&&x.phase!=='ping'&&x.phase!=='error';$('lat').textContent=pg||x.phase==='down'?Math.round(x.ping):'--';
+ const got=x.ping>0;$('lat').textContent=got?Math.round(x.ping):'--';$('jit').textContent=got?x.jitter.toFixed(1):'--';$('los').textContent=got?x.loss.toFixed(0):'--';
+ spark('dls',x.dh);spark('uls',x.uh);
+}
+$('stb').onclick=()=>{const p=S&&S.speed.phase;if(p==='ping'||p==='down'||p==='up')Native.speedStop();else Native.speedStart()};
+// ---- main loop: the app answers with the whole picture, the page redraws what changed ----
+function tick(){
+ let s;try{s=JSON.parse(Native.state())}catch(e){return}
+ S=s;
+ if(!tick.init){tick.init=1;const sys=(()=>{try{return Native.systemLang()}catch(e){return'en'}})();lang=L[s.settings.lang]?s.settings.lang:(L[sys]?sys:'en');applyLang()}
+ s.toasts.forEach(toast);
+ if(s.shared){$('u').value=s.shared;go(0)}
+ renderEng();render();renderPc();renderSet();renderSpeed();
+}
+chips();applyLang();tick();setInterval(tick,900);
+</script></body></html>
